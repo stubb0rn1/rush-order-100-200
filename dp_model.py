@@ -7,7 +7,7 @@ Core business logic:
 - Split delivery to B is allowed (no fixed shipment fee in the base version).
 - Regular procurement is guaranteed within Lo=3 days (counts toward A guarantee G).
 - Expedite procurement is faster (Lf=2 days) but uncertain: full on-time,
-  partial accept (half), full reject, or late (+2 days).
+  partial accept (half rounded down to 20 units), full reject, or late (+2 days).
 - Same-day shift rule: any rejected/unaccepted expedite gap can be shifted to
   regular procurement on the same day before cutoff.
 """
@@ -96,6 +96,7 @@ def eval_b_arrival_cost(
     k: int = 2,
     T: int = 15,
     probs: Tuple[float, float, float, float] = (0.50, 0.20, 0.15, 0.15),
+    moved_qty=None, delay_mix=None,
 ) -> Optional[Tuple[float, float, float, float]]:
     """Evaluate expected cost & service metrics after B arrives on day u."""
     due_B = u + k
@@ -103,6 +104,9 @@ def eval_b_arrival_cost(
     outcomes = []
     if q_exp == 0:
         outcomes.append((1.0, 0, 0, None))
+    elif delay_mix is not None:
+        # Transfer only the delay shape, assuming full acceptance.
+        outcomes.extend((pr, q_exp, u + 2 + d, None) for d, pr in enumerate(delay_mix))
     else:
         shift_day = u + 3 if same_day_shift else u + 4
         outcomes.append((pi_on, q_exp, u + 2, None))
@@ -121,16 +125,18 @@ def eval_b_arrival_cost(
         if prob == 0:
             continue
         arrivals: Dict[int, int] = {}
-        guaranteed = set()
+        guaranteed = {}
 
         def add_arr(day: int, qty: int, is_g: bool) -> None:
             if qty <= 0:
                 return
             arrivals[day] = arrivals.get(day, 0) + qty
             if is_g:
-                guaranteed.add(day)
+                guaranteed[day] = guaranteed.get(day, 0) + qty
 
-        add_arr(a_orig, qA, True)
+        moved = qA if moved_qty is None else moved_qty
+        add_arr(a_orig, moved, True)
+        add_arr(D, qA - moved, True)
         add_arr(t_pre, q_pre, True)
         add_arr(u + 3, q_reg, True)
         if e_qty > 0:
@@ -155,7 +161,7 @@ def eval_b_arrival_cost(
 
         for t in range(1, T + 1):
             I += arrivals.get(t, 0)
-            G = sum(q for day, q in arrivals.items() if t < day <= D and day in guaranteed)
+            G = sum(q for day, q in guaranteed.items() if t < day <= D)
             if t == D:
                 if I < a:
                     return None
@@ -207,8 +213,13 @@ def solve_policy(
     T: int = 15,
     step: int = 20,
     probs: Tuple[float, float, float, float] = (0.50, 0.20, 0.15, 0.15),
+    delay_mix=None,
 ) -> dict:
     """Solve the finite-horizon stochastic DP via exact backward induction."""
+    if not 0 < p <= 1 or step <= 0 or qB % step or T < D + 4:
+        raise ValueError("Check p, grid and settlement horizon")
+    if delay_mix is not None and (len(delay_mix) != 4 or min(delay_mix) < 0 or abs(sum(delay_mix)-1) > 1e-8):
+        raise ValueError("Four delay probabilities must sum to one")
     pre_grid = list(range(0, qB + 1, step)) if allow_prebuy else [0]
     adv_qty = qA if split_advance_qty is None else min(qA, split_advance_qty)
     e_adv_total = advance_unit_fee * adv_qty
@@ -228,7 +239,7 @@ def solve_policy(
                     u, a_eff, q_pre, t_pre, q_exp, q_reg,
                     qA=qA, qB=qB, same_day_shift=same_day_shift,
                     c_o=c_o, g_exp=g_exp, h=h, beta=beta, v=v,
-                    D=D, k=k, T=T, probs=probs,
+                    D=D, k=k, T=T, probs=probs, moved_qty=adv_qty, delay_mix=delay_mix,
                 )
                 if res is None:
                     continue
@@ -238,7 +249,8 @@ def solve_policy(
         return best
 
     def no_B_terminal_cost(a_orig: int, q_pre: int, t_pre: int) -> float:
-        arrivals: Dict[int, int] = {a_orig: qA}
+        arrivals: Dict[int, int] = {a_orig: adv_qty}
+        arrivals[D] = arrivals.get(D, 0) + qA - adv_qty
         if q_pre > 0:
             arrivals[t_pre] = arrivals.get(t_pre, 0) + q_pre
         I = 0
@@ -299,6 +311,7 @@ def solve_policy(
         "cond_B_on_time_qty_pct": round(100.0 * (res[2] / p_any_B) / qB, 2),
         "cond_B_full_on_time_pct": round(100.0 * (res[3] / p_any_B), 2),
         "day0_action": res[4],
+        "day4_if_unprepared": best_after_B(4, D, 0, 0)[4] if D > 4 else None,
     }
 
 

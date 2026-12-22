@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from dp_model import verify_three_paths, solve_policy, evaluate_misestimated_p
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent
 RESULTS = ROOT / "results"
 RESULTS.mkdir(exist_ok=True)
 
@@ -52,6 +52,18 @@ def main() -> None:
             "fixed_5_regret": round(fixed5_cost - oracle, 2),
         })
 
+    # Replay only training-period delay distributions; no test-set feedback.
+    metrics = RESULTS / "dataco_channel_delay_stats.json"
+    if metrics.exists():
+        ml = json.loads(metrics.read_text(encoding="utf-8"))
+        out["channel_scenarios"] = {
+            mode: solve_policy(delay_mix=row["train_delay_mix"])
+            for mode, row in ml["by_shipping_mode"].items()
+        }
+        bundle = {"ml": ml, "sim": out}
+        (ROOT / "report.js").write_text(
+            "const report = " + json.dumps(bundle, ensure_ascii=False, indent=2) + ";\n",
+            encoding="utf-8")
     out_file = RESULTS / "experiment_summary.json"
     out_file.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Saved: {out_file}")

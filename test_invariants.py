@@ -1,9 +1,5 @@
 """Verify mathematical invariants of the 100/200 rush-order model."""
 
-import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 from dp_model import verify_three_paths, solve_policy
 
 
@@ -29,7 +25,17 @@ def test_grid_consistency():
     assert c20["day0_action"] == c10["day0_action"]
 
 
+def test_split_and_delay():
+    from dp_model import eval_b_arrival_cost
+    # 100 out of 200 move to day 6. No extra stock is held before day 10.
+    result = eval_b_arrival_cost(4, 6, 0, 0, 0, 100, qA=200, qB=100, moved_qty=100)
+    assert result == (75000 + 300*0.6, 0, 100, 1)
+    result = eval_b_arrival_cost(4, 10, 0, 0, 200, 0, delay_mix=[0, 1, 0, 0])
+    assert result[1:] == (200, 0, 0)
+
+
 if __name__ == "__main__":
+    test_split_and_delay()
     test_three_paths()
     test_nested_monotonicity()
     test_grid_consistency()

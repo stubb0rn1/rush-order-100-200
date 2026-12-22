@@ -10,6 +10,7 @@ Leakage controls:
 """
 
 import argparse
+import zipfile
 import json
 from pathlib import Path
 import numpy as np
@@ -27,7 +28,11 @@ def main() -> None:
     parser.add_argument("--out", default="results/dataco_channel_delay_stats.json")
     args = parser.parse_args()
 
-    df = pd.read_csv(args.csv, encoding="latin1")
+    if zipfile.is_zipfile(args.csv):
+        with zipfile.ZipFile(args.csv) as z, z.open("DataCoSupplyChainDataset.csv") as f:
+            df = pd.read_csv(f, encoding="latin1", low_memory=False)
+    else:
+        df = pd.read_csv(args.csv, encoding="latin1", low_memory=False)
     df["order_dt"] = pd.to_datetime(df["order date (DateOrders)"], errors="coerce")
     df = df.dropna(subset=["order_dt", "Late_delivery_risk", "Shipping Mode"]).copy()
     df = df.sort_values("order_dt").reset_index(drop=True)
@@ -43,8 +48,16 @@ def main() -> None:
     num_cols = num_cols + ["order_month", "order_dow"]
 
     split_idx = int(len(df) * 0.75)
-    train = df.iloc[:split_idx]
-    test = df.iloc[split_idx:].copy()
+    cutoff = df.iloc[split_idx]["order_dt"]
+    raw_count = len(df)
+    # Completed shipments only. Use a calendar buffer and never split an order.
+    df = df[df["Delivery Status"] != "Shipping canceled"].copy()
+    df["gap"] = df["Days for shipping (real)"] - df["Days for shipment (scheduled)"]
+    assert ((df["gap"] > 0) == df["Late_delivery_risk"]).all()
+    train = df[df.order_dt < cutoff - pd.Timedelta(days=8)].copy()
+    test = df[df.order_dt >= cutoff].copy()
+    assert set(train["Order Id"]).isdisjoint(test["Order Id"])
+    assert (train.order_dt + pd.to_timedelta(train["Days for shipping (real)"], unit="D") < cutoff).all()
 
     pre = ColumnTransformer([
         ("cat", OneHotEncoder(handle_unknown="ignore"), cat_cols),
@@ -52,7 +65,7 @@ def main() -> None:
     ])
     model = Pipeline([
         ("pre", pre),
-        ("clf", LogisticRegression(max_iter=500)),
+        ("clf", LogisticRegression(max_iter=500, solver="lbfgs")),
     ])
 
     y_train = train["Late_delivery_risk"].astype(int)
@@ -67,6 +80,8 @@ def main() -> None:
     model_auc = roc_auc_score(y_test, probs)
 
     by_mode = {}
+    mode_rate = train.groupby("Shipping Mode").Late_delivery_risk.mean()
+    mode_brier = brier_score_loss(y_test, test["Shipping Mode"].map(mode_rate))
     for mode, g in test.groupby("Shipping Mode"):
         delay_days = (
             pd.to_numeric(g["Days for shipping (real)"], errors="coerce")
@@ -74,6 +89,7 @@ def main() -> None:
         ).dropna()
         by_mode[str(mode)] = {
             "n_test": int(len(g)),
+            "train_delay_mix": train.loc[train["Shipping Mode"] == mode, "gap"].clip(0,3).value_counts(normalize=True).reindex(range(4),fill_value=0).tolist(),
             "actual_late_rate": round(float(g["Late_delivery_risk"].mean()), 4),
             "mean_pred_late_prob": round(float(g["pred_late_prob"].mean()), 4),
             "delay_days_p50": float(np.percentile(delay_days, 50)),
@@ -81,6 +97,8 @@ def main() -> None:
         }
 
     summary = {
+        "raw": raw_count, "canceled": raw_count-len(df), "cutoff": str(cutoff),
+        "mode_brier": round(float(mode_brier),6), "observed": float(y_test.mean()), "predicted":float(probs.mean()),
         "n_train": int(len(train)),
         "n_test": int(len(test)),
         "baseline_brier": round(float(baseline_brier), 5),

@@ -1,0 +1,67 @@
+{
+  "raw": 180519,
+  "canceled": 7754,
+  "cutoff": "2017-03-01 08:42:00",
+  "mode_brier": 0.188596,
+  "observed": 0.5718128899093207,
+  "predicted": 0.5730102457363703,
+  "n_train": 128271,
+  "n_test": 43119,
+  "baseline_brier": 0.24485,
+  "model_brier": 0.18861,
+  "model_roc_auc": 0.7447,
+  "by_shipping_mode": {
+    "First Class": {
+      "n_test": 6577,
+      "train_delay_mix": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "actual_late_rate": 1.0,
+      "mean_pred_late_prob": 0.9997,
+      "delay_days_p50": 1.0,
+      "delay_days_p90": 1.0
+    },
+    "Same Day": {
+      "n_test": 2293,
+      "train_delay_mix": [
+        0.5367775831873906,
+        0.46322241681260945,
+        0.0,
+        0.0
+      ],
+      "actual_late_rate": 0.5329,
+      "mean_pred_late_prob": 0.4647,
+      "delay_days_p50": 1.0,
+      "delay_days_p90": 1.0
+    },
+    "Second Class": {
+      "n_test": 8425,
+      "train_delay_mix": [
+        0.19951406038397196,
+        0.2006293316338724,
+        0.19867760694654665,
+        0.401179001035609
+      ],
+      "actual_late_rate": 0.793,
+      "mean_pred_late_prob": 0.8011,
+      "delay_days_p50": 2.0,
+      "delay_days_p90": 4.0
+    },
+    "Standard Class": {
+      "n_test": 25824,
+      "train_delay_mix": [
+        0.6011708744968899,
+        0.19499764779676965,
+        0.2038314777063405,
+        0.0
+      ],
+      "actual_late_rate": 0.3941,
+      "mean_pred_late_prob": 0.3995,
+      "delay_days_p50": 0.0,
+      "delay_days_p90": 2.0
+    }
+  }
+}
