@@ -1,5 +1,5 @@
 const {sim,ml}=report
-let zh=new URLSearchParams(location.search).get('lang')==='zh', path=1, safe=0, p=.05
+let zh=new URLSearchParams(location.search).get('lang')==='zh', path=1, safe=0, p=.05, risk=1
 const L=(j,c)=>zh?c:j
 const money=n=>'¥'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
 const pct=n=>(100*n).toFixed(2)+'%'
@@ -11,7 +11,7 @@ const detail=(a,b)=>`<details><summary>${a}</summary><p>${b}</p></details>`
 function render(){
  document.documentElement.lang=zh?'zh-CN':'ja'
  lang.textContent=zh?'日本語':'中文'
- const sections=L(['納期と配分','調達費用','遅延予測','到着シナリオ'],['交期与配货','采购费用','晚交预测','到货情景'])
+ const sections=L(['納期と配分','調達費用','遅延予測','到着シナリオ','予測と発注'],['交期与配货','采购费用','晚交预测','到货情景','预测与采购'])
  document.querySelector('nav').innerHTML=sections.map((x,i)=>`<a href="#s${i}">${x}</a>`).join('')
  const section=(i,title)=>`<section id="s${i}"><small>0${i+1}　/　${sections[i]}</small><h2>${title}</h2>`
  const r=sim.three_paths[safe?'without_guarantee':'with_guarantee'][path]
@@ -60,13 +60,21 @@ function render(){
  ${table(L(['分布の参照元','予定内','2日以上遅れ','特急の数量*','期待費用'],['分布来源','准时或提前','晚至少 2 天','加急量*','期望费用']),modes.map(([key,a])=>{let m=a.train_delay_mix,v=sim.channel_scenarios[key];return [key,pct(m[0]),pct(m[2]+m[3]),v.day4_if_unprepared.split('exp=')[1].split(',')[0]+qty,money(v.exp_cost)]}))}
  <p class="muted">* ${L('数量は事前手配なしで4日目に受注した場合。費用は日々の受注確率5%で初日から最適化した全経路の平均です。','数量对应未预购、未提前且第 4 天接单的指定状态。费用对应日概率 5% 时从第 0 天优化的全部路径平均值。')}</p>
  <div class="note">${L('ここで変えたのは配送日数の分布だけです。回帰の出力は使っていません。配送実績から調達先の拒否率や急な注文の発生率は推定できません。','这里替换的是历史延迟分布。逻辑回归单独评估，未接入这张表。配送记录无法直接估计供应商拒单率或客户急单发生率。')}</div>
- ${detail(L('受注確率を読み違えた場合','把急单概率估错会怎样'),L('真の受注確率が5%の合成例では、9.35%と見積もると3,369.60円、2.5%と見積もると11,427.38円の追加費用が生じました。誤差の幅が異なるため、過小評価が常に不利とは言えません。','在真实日概率为 5% 的合成实验中，按 9.35% 做决策多花 3,369.60 日元，按 2.5% 做决策多花 11,427.38 日元。两种误差幅度不同，无法断言低估总是更贵。'))}</section>`
+ ${detail(L('受注確率を読み違えた場合','把急单概率估错会怎样'),L('真の受注確率が5%の合成例では、9.35%と見積もると3,369.60円、2.5%と見積もると11,427.38円の追加費用が生じました。誤差の幅が異なるため、過小評価が常に不利とは言えません。','在真实日概率为 5% 的合成实验中，按 9.35% 做决策多花 3,369.60 日元，按 2.5% 做决策多花 11,427.38 日元。两种误差幅度不同，无法断言低估总是更贵。'))}</section>
+ ${section(4,L('個別の予測で特急の数量は変わるか','逐条预测晚交风险，会多订多少加急件？'))}
+ <p>${L('受注時に遅延確率を推定し、学習期間の配送方法別の遅延日数で到着日を振り分けます。発注量を決めた後、テスト期間の実績で費用を計算します。','接到 B 时，把预测的晚交概率按训练期同渠道的晚交天数比例拆分。先决定加急件数，再用测试期的延迟记录结算。')}</p>
+ ${tabs('risk',['2.5%','5%','15%','20%'],risk)}
+ <p>${L('日次受注確率','每日急单概率')} ${[2.5,5,15,20][risk]}% · ${L('特急は全数引受','加急全部受理')}</p>
+ ${table(L(['予測方法','初日の購入量','8日目受注時の平均特急量','期待費用','納期内の数量比','全数納期内'],['预测依据','首日预购','第 8 天接单时平均加急量','期望费用','按时件数比例','整单按时率']),ml.linked.policies[[.025,.05,.15,.2][risk]].map((v,i)=>[L(['全体平均','配送方法別','ロジスティック回帰'],['总体历史','渠道历史','逻辑回归'])[i],v.day0_pre+qty,v.schedule[7].avg_exp.toFixed(2)+qty,money(v.cost),v.qty_pct.toFixed(2)+'%',v.full_pct.toFixed(2)+'%']))}
+ <div class="note">${L('5%の場合、配送方法別の実績と比べて全数納期内の割合が2.77ポイント上がりました。費用差は約2円で、確率の丸め方で逆転します。','在 5% 情景下，相比渠道历史，逐条预测使 B 整单按时率提高 2.77 个百分点。费用只差约 2 日元，概率取整可使排序反转。')}</div>
+ ${detail(L('検証の範囲','回放范围'),L('テスト明細43,119件を各受注日に当てはめ、未受注も含めて加重平均しました。配送の遅れを調達に置き換えた試算です。','将 43,119 条测试明细分别代入九个接单日，费用按首次接单概率及无单概率加权。交付率仅统计有 B 的情况。配送延迟用作采购情景，费用来自模拟。'))}</section>`
 }
 main.addEventListener('click',e=>{
  const b=e.target.closest('button')
  if(!b)return
  const {id,n}=b.dataset
  const open=[...main.querySelectorAll('details')].map(d=>d.open)
+ if(id==='risk')risk=+n
  if(id==='path')path=+n
  if(id==='safe')safe=+n
  if(id==='p')p=[.05,.15,.2][n]

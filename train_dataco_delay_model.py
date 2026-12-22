@@ -44,7 +44,7 @@ def main() -> None:
         df[c] = pd.to_numeric(df[c], errors="coerce").fillna(0.0)
 
     df["order_month"] = df["order_dt"].dt.month
-    df["order_dow"] = df["order_dt"].dt.dayofweek
+    df["order_dow"] = df["order_dt"].dt.day_of_week
     num_cols = num_cols + ["order_month", "order_dow"]
 
     split_idx = int(len(df) * 0.75)
@@ -107,6 +107,9 @@ def main() -> None:
         "by_shipping_mode": by_mode,
     }
 
+    from linked import evaluate
+    train["pred_late_prob"] = model.predict_proba(train[cat_cols + num_cols])[:,1]
+    summary["linked"] = evaluate(train,test)
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")

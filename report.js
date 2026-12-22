@@ -64,6 +64,1090 @@ const report = {
         "delay_days_p50": 0.0,
         "delay_days_p90": 2.0
       }
+    },
+    "linked": {
+      "policies": {
+        "0.025": [
+          {
+            "method": "pooled",
+            "day0_pre": 0,
+            "planned": 51415.06,
+            "cost": 51415.06,
+            "qty_pct": 39.852,
+            "full_pct": 0.0,
+            "expedite": 0.0,
+            "fixed_day4_expedite": 0.0,
+            "schedule": [
+              {
+                "day": 1,
+                "original": 10,
+                "pre": 0,
+                "arrival": 0,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 2,
+                "original": 10,
+                "pre": 0,
+                "arrival": 0,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 3,
+                "original": 10,
+                "pre": 0,
+                "arrival": 0,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 4,
+                "original": 10,
+                "pre": 0,
+                "arrival": 0,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 5,
+                "original": 10,
+                "pre": 0,
+                "arrival": 0,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 6,
+                "original": 10,
+                "pre": 0,
+                "arrival": 0,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 7,
+                "original": 10,
+                "pre": 0,
+                "arrival": 0,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 8,
+                "original": 10,
+                "pre": 0,
+                "arrival": 0,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 9,
+                "original": 10,
+                "pre": 0,
+                "arrival": 0,
+                "avg_exp": 0.0
+              }
+            ]
+          },
+          {
+            "method": "channel",
+            "day0_pre": 0,
+            "planned": 51280.74,
+            "cost": 51349.49,
+            "qty_pct": 41.346,
+            "full_pct": 2.484,
+            "expedite": 6.397,
+            "fixed_day4_expedite": 5.318,
+            "schedule": [
+              {
+                "day": 1,
+                "original": 10,
+                "pre": 0,
+                "arrival": 0,
+                "avg_exp": 5.318
+              },
+              {
+                "day": 2,
+                "original": 10,
+                "pre": 0,
+                "arrival": 0,
+                "avg_exp": 5.318
+              },
+              {
+                "day": 3,
+                "original": 10,
+                "pre": 0,
+                "arrival": 0,
+                "avg_exp": 5.318
+              },
+              {
+                "day": 4,
+                "original": 10,
+                "pre": 0,
+                "arrival": 0,
+                "avg_exp": 5.318
+              },
+              {
+                "day": 5,
+                "original": 10,
+                "pre": 0,
+                "arrival": 0,
+                "avg_exp": 5.318
+              },
+              {
+                "day": 6,
+                "original": 10,
+                "pre": 0,
+                "arrival": 0,
+                "avg_exp": 5.318
+              },
+              {
+                "day": 7,
+                "original": 10,
+                "pre": 0,
+                "arrival": 0,
+                "avg_exp": 5.318
+              },
+              {
+                "day": 8,
+                "original": 10,
+                "pre": 0,
+                "arrival": 0,
+                "avg_exp": 10.636
+              },
+              {
+                "day": 9,
+                "original": 10,
+                "pre": 0,
+                "arrival": 0,
+                "avg_exp": 10.636
+              }
+            ]
+          },
+          {
+            "method": "logistic",
+            "day0_pre": 0,
+            "planned": 51223.32,
+            "cost": 51342.33,
+            "qty_pct": 50.399,
+            "full_pct": 17.535,
+            "expedite": 36.383,
+            "fixed_day4_expedite": 30.244,
+            "schedule": [
+              {
+                "day": 1,
+                "original": 10,
+                "pre": 0,
+                "arrival": 0,
+                "avg_exp": 30.244
+              },
+              {
+                "day": 2,
+                "original": 10,
+                "pre": 0,
+                "arrival": 0,
+                "avg_exp": 30.244
+              },
+              {
+                "day": 3,
+                "original": 10,
+                "pre": 0,
+                "arrival": 0,
+                "avg_exp": 30.244
+              },
+              {
+                "day": 4,
+                "original": 10,
+                "pre": 0,
+                "arrival": 0,
+                "avg_exp": 30.244
+              },
+              {
+                "day": 5,
+                "original": 10,
+                "pre": 0,
+                "arrival": 0,
+                "avg_exp": 30.244
+              },
+              {
+                "day": 6,
+                "original": 10,
+                "pre": 0,
+                "arrival": 0,
+                "avg_exp": 30.244
+              },
+              {
+                "day": 7,
+                "original": 10,
+                "pre": 0,
+                "arrival": 0,
+                "avg_exp": 30.244
+              },
+              {
+                "day": 8,
+                "original": 10,
+                "pre": 0,
+                "arrival": 0,
+                "avg_exp": 60.488
+              },
+              {
+                "day": 9,
+                "original": 10,
+                "pre": 0,
+                "arrival": 0,
+                "avg_exp": 60.488
+              }
+            ]
+          }
+        ],
+        "0.05": [
+          {
+            "method": "pooled",
+            "day0_pre": 100,
+            "planned": 77506.56,
+            "cost": 77506.56,
+            "qty_pct": 90.793,
+            "full_pct": 81.585,
+            "expedite": 0.0,
+            "fixed_day4_expedite": 0.0,
+            "schedule": [
+              {
+                "day": 1,
+                "original": 10,
+                "pre": 100,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 2,
+                "original": 10,
+                "pre": 100,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 3,
+                "original": 10,
+                "pre": 100,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 4,
+                "original": 10,
+                "pre": 100,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 5,
+                "original": 10,
+                "pre": 100,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 6,
+                "original": 10,
+                "pre": 100,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 7,
+                "original": 10,
+                "pre": 100,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 8,
+                "original": 10,
+                "pre": 100,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 9,
+                "original": 10,
+                "pre": 100,
+                "arrival": 3,
+                "avg_exp": 0.0
+              }
+            ]
+          },
+          {
+            "method": "channel",
+            "day0_pre": 100,
+            "planned": 77469.25,
+            "cost": 77488.34,
+            "qty_pct": 91.021,
+            "full_pct": 82.043,
+            "expedite": 0.979,
+            "fixed_day4_expedite": 5.318,
+            "schedule": [
+              {
+                "day": 1,
+                "original": 10,
+                "pre": 100,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 2,
+                "original": 10,
+                "pre": 100,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 3,
+                "original": 10,
+                "pre": 100,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 4,
+                "original": 10,
+                "pre": 100,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 5,
+                "original": 10,
+                "pre": 100,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 6,
+                "original": 10,
+                "pre": 100,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 7,
+                "original": 10,
+                "pre": 100,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 8,
+                "original": 10,
+                "pre": 100,
+                "arrival": 3,
+                "avg_exp": 5.318
+              },
+              {
+                "day": 9,
+                "original": 10,
+                "pre": 100,
+                "arrival": 3,
+                "avg_exp": 5.318
+              }
+            ]
+          },
+          {
+            "method": "logistic",
+            "day0_pre": 100,
+            "planned": 77453.3,
+            "cost": 77486.35,
+            "qty_pct": 92.407,
+            "full_pct": 84.814,
+            "expedite": 5.569,
+            "fixed_day4_expedite": 30.244,
+            "schedule": [
+              {
+                "day": 1,
+                "original": 10,
+                "pre": 100,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 2,
+                "original": 10,
+                "pre": 100,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 3,
+                "original": 10,
+                "pre": 100,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 4,
+                "original": 10,
+                "pre": 100,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 5,
+                "original": 10,
+                "pre": 100,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 6,
+                "original": 10,
+                "pre": 100,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 7,
+                "original": 10,
+                "pre": 100,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 8,
+                "original": 10,
+                "pre": 100,
+                "arrival": 3,
+                "avg_exp": 30.244
+              },
+              {
+                "day": 9,
+                "original": 10,
+                "pre": 100,
+                "arrival": 3,
+                "avg_exp": 30.244
+              }
+            ]
+          }
+        ],
+        "0.15": [
+          {
+            "method": "pooled",
+            "day0_pre": 200,
+            "planned": 124443.66,
+            "cost": 124443.66,
+            "qty_pct": 100.0,
+            "full_pct": 100.0,
+            "expedite": 0.0,
+            "fixed_day4_expedite": 0.0,
+            "schedule": [
+              {
+                "day": 1,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 2,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 3,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 4,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 5,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 6,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 7,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 8,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 9,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              }
+            ]
+          },
+          {
+            "method": "channel",
+            "day0_pre": 200,
+            "planned": 124443.66,
+            "cost": 124443.66,
+            "qty_pct": 100.0,
+            "full_pct": 100.0,
+            "expedite": 0.0,
+            "fixed_day4_expedite": 5.318,
+            "schedule": [
+              {
+                "day": 1,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 2,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 3,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 4,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 5,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 6,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 7,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 8,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 9,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              }
+            ]
+          },
+          {
+            "method": "logistic",
+            "day0_pre": 200,
+            "planned": 124443.66,
+            "cost": 124443.66,
+            "qty_pct": 100.0,
+            "full_pct": 100.0,
+            "expedite": 0.0,
+            "fixed_day4_expedite": 30.244,
+            "schedule": [
+              {
+                "day": 1,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 2,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 3,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 4,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 5,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 6,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 7,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 8,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 9,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              }
+            ]
+          }
+        ],
+        "0.2": [
+          {
+            "method": "pooled",
+            "day0_pre": 200,
+            "planned": 135239.92,
+            "cost": 135239.92,
+            "qty_pct": 100.0,
+            "full_pct": 100.0,
+            "expedite": 0.0,
+            "fixed_day4_expedite": 0.0,
+            "schedule": [
+              {
+                "day": 1,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 2,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 3,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 4,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 5,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 6,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 7,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 8,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 9,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              }
+            ]
+          },
+          {
+            "method": "channel",
+            "day0_pre": 200,
+            "planned": 135239.92,
+            "cost": 135239.92,
+            "qty_pct": 100.0,
+            "full_pct": 100.0,
+            "expedite": 0.0,
+            "fixed_day4_expedite": 5.318,
+            "schedule": [
+              {
+                "day": 1,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 2,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 3,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 4,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 5,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 6,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 7,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 8,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 9,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              }
+            ]
+          },
+          {
+            "method": "logistic",
+            "day0_pre": 200,
+            "planned": 135239.92,
+            "cost": 135239.92,
+            "qty_pct": 100.0,
+            "full_pct": 100.0,
+            "expedite": 0.0,
+            "fixed_day4_expedite": 30.244,
+            "schedule": [
+              {
+                "day": 1,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 2,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 3,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 4,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 5,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 6,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 7,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 8,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              },
+              {
+                "day": 9,
+                "original": 10,
+                "pre": 200,
+                "arrival": 3,
+                "avg_exp": 0.0
+              }
+            ]
+          }
+        ]
+      },
+      "day4_unprepared_positive": {
+        "First Class": {
+          "pooled": 0,
+          "channel": 0,
+          "logistic": 0
+        },
+        "Same Day": {
+          "pooled": 0,
+          "channel": 2293,
+          "logistic": 2293
+        },
+        "Second Class": {
+          "pooled": 0,
+          "channel": 0,
+          "logistic": 0
+        },
+        "Standard Class": {
+          "pooled": 0,
+          "channel": 0,
+          "logistic": 10748
+        }
+      },
+      "coarse_grid": {
+        "method": "logistic",
+        "day0_pre": 100,
+        "planned": 77452.34,
+        "cost": 77490.21,
+        "qty_pct": 92.161,
+        "full_pct": 84.321,
+        "expedite": 4.751,
+        "fixed_day4_expedite": 25.801,
+        "schedule": [
+          {
+            "day": 1,
+            "original": 10,
+            "pre": 100,
+            "arrival": 3,
+            "avg_exp": 0.0
+          },
+          {
+            "day": 2,
+            "original": 10,
+            "pre": 100,
+            "arrival": 3,
+            "avg_exp": 0.0
+          },
+          {
+            "day": 3,
+            "original": 10,
+            "pre": 100,
+            "arrival": 3,
+            "avg_exp": 0.0
+          },
+          {
+            "day": 4,
+            "original": 10,
+            "pre": 100,
+            "arrival": 3,
+            "avg_exp": 0.0
+          },
+          {
+            "day": 5,
+            "original": 10,
+            "pre": 100,
+            "arrival": 3,
+            "avg_exp": 0.0
+          },
+          {
+            "day": 6,
+            "original": 10,
+            "pre": 100,
+            "arrival": 3,
+            "avg_exp": 0.0
+          },
+          {
+            "day": 7,
+            "original": 10,
+            "pre": 100,
+            "arrival": 3,
+            "avg_exp": 0.0
+          },
+          {
+            "day": 8,
+            "original": 10,
+            "pre": 100,
+            "arrival": 3,
+            "avg_exp": 25.801
+          },
+          {
+            "day": 9,
+            "original": 10,
+            "pre": 100,
+            "arrival": 3,
+            "avg_exp": 25.801
+          }
+        ]
+      },
+      "fine_grid": {
+        "method": "logistic",
+        "day0_pre": 100,
+        "planned": 77453.3,
+        "cost": 77485.83,
+        "qty_pct": 92.463,
+        "full_pct": 84.926,
+        "expedite": 5.748,
+        "fixed_day4_expedite": 31.216,
+        "schedule": [
+          {
+            "day": 1,
+            "original": 10,
+            "pre": 100,
+            "arrival": 3,
+            "avg_exp": 0.0
+          },
+          {
+            "day": 2,
+            "original": 10,
+            "pre": 100,
+            "arrival": 3,
+            "avg_exp": 0.0
+          },
+          {
+            "day": 3,
+            "original": 10,
+            "pre": 100,
+            "arrival": 3,
+            "avg_exp": 0.0
+          },
+          {
+            "day": 4,
+            "original": 10,
+            "pre": 100,
+            "arrival": 3,
+            "avg_exp": 0.0
+          },
+          {
+            "day": 5,
+            "original": 10,
+            "pre": 100,
+            "arrival": 3,
+            "avg_exp": 0.0
+          },
+          {
+            "day": 6,
+            "original": 10,
+            "pre": 100,
+            "arrival": 3,
+            "avg_exp": 0.0
+          },
+          {
+            "day": 7,
+            "original": 10,
+            "pre": 100,
+            "arrival": 3,
+            "avg_exp": 0.0
+          },
+          {
+            "day": 8,
+            "original": 10,
+            "pre": 100,
+            "arrival": 3,
+            "avg_exp": 31.216
+          },
+          {
+            "day": 9,
+            "original": 10,
+            "pre": 100,
+            "arrival": 3,
+            "avg_exp": 31.216
+          }
+        ]
+      }
     }
   },
   "sim": {
