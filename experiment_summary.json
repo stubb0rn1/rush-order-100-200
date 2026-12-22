@@ -1,0 +1,339 @@
+{
+  "three_paths": {
+    "with_guarantee": [
+      {
+        "name": "接140晚到",
+        "on_time_B": 60,
+        "on_time_pct": 30.0,
+        "backlog_unit_days": 280,
+        "ship_log": [
+          [
+            6,
+            60
+          ],
+          [
+            8,
+            140
+          ]
+        ]
+      },
+      {
+        "name": "接80准时并转普通60",
+        "on_time_B": 180,
+        "on_time_pct": 90.0,
+        "backlog_unit_days": 20,
+        "ship_log": [
+          [
+            6,
+            180
+          ],
+          [
+            7,
+            20
+          ]
+        ]
+      },
+      {
+        "name": "全拒并同日转普通140",
+        "on_time_B": 100,
+        "on_time_pct": 50.0,
+        "backlog_unit_days": 100,
+        "ship_log": [
+          [
+            6,
+            100
+          ],
+          [
+            7,
+            100
+          ]
+        ]
+      }
+    ],
+    "without_guarantee": [
+      {
+        "name": "接140晚到(保守)",
+        "on_time_B": 60,
+        "on_time_pct": 30.0,
+        "backlog_unit_days": 280,
+        "ship_log": [
+          [
+            6,
+            60
+          ],
+          [
+            8,
+            140
+          ]
+        ]
+      },
+      {
+        "name": "接80准时(保守)",
+        "on_time_B": 140,
+        "on_time_pct": 70.0,
+        "backlog_unit_days": 60,
+        "ship_log": [
+          [
+            6,
+            140
+          ],
+          [
+            7,
+            60
+          ]
+        ]
+      },
+      {
+        "name": "全拒转普通(保守)",
+        "on_time_B": 60,
+        "on_time_pct": 30.0,
+        "backlog_unit_days": 140,
+        "ship_log": [
+          [
+            6,
+            60
+          ],
+          [
+            7,
+            140
+          ]
+        ]
+      }
+    ]
+  },
+  "strategies_by_p": {
+    "0.05": {
+      "full": {
+        "p": 0.05,
+        "qA": 100,
+        "qB": 200,
+        "p_any_B": 0.3698,
+        "exp_cost": 76801.85,
+        "cond_B_backlog_unit_days": 10.5,
+        "cond_B_on_time_qty_pct": 96.13,
+        "cond_B_full_on_time_pct": 90.79,
+        "day0_action": "pre=100@0"
+      },
+      "no_advance": {
+        "p": 0.05,
+        "qA": 100,
+        "qB": 200,
+        "p_any_B": 0.3698,
+        "exp_cost": 80171.45,
+        "cond_B_backlog_unit_days": 0.0,
+        "cond_B_on_time_qty_pct": 100.0,
+        "cond_B_full_on_time_pct": 100.0,
+        "day0_action": "pre=200@0"
+      },
+      "no_prebuy": {
+        "p": 0.05,
+        "qA": 100,
+        "qB": 200,
+        "p_any_B": 0.3698,
+        "exp_cost": 88229.23,
+        "cond_B_backlog_unit_days": 66.76,
+        "cond_B_on_time_qty_pct": 75.5,
+        "cond_B_full_on_time_pct": 50.0,
+        "day0_action": "wait"
+      },
+      "wait_only": {
+        "p": 0.05,
+        "qA": 100,
+        "qB": 200,
+        "p_any_B": 0.3698,
+        "exp_cost": 102605.79,
+        "cond_B_backlog_unit_days": 110.0,
+        "cond_B_on_time_qty_pct": 60.0,
+        "cond_B_full_on_time_pct": 50.0,
+        "day0_action": "wait"
+      },
+      "full_no_same_day_shift": {
+        "p": 0.05,
+        "qA": 100,
+        "qB": 200,
+        "p_any_B": 0.3698,
+        "exp_cost": 77506.56,
+        "cond_B_backlog_unit_days": 18.41,
+        "cond_B_on_time_qty_pct": 90.79,
+        "cond_B_full_on_time_pct": 81.59,
+        "day0_action": "pre=100@0"
+      }
+    },
+    "0.15": {
+      "full": {
+        "p": 0.15,
+        "qA": 100,
+        "qB": 200,
+        "p_any_B": 0.7684,
+        "exp_cost": 124443.66,
+        "cond_B_backlog_unit_days": 0.0,
+        "cond_B_on_time_qty_pct": 100.0,
+        "cond_B_full_on_time_pct": 100.0,
+        "day0_action": "pre=200@0"
+      },
+      "no_advance": {
+        "p": 0.15,
+        "qA": 100,
+        "qB": 200,
+        "p_any_B": 0.7684,
+        "exp_cost": 124443.66,
+        "cond_B_backlog_unit_days": 0.0,
+        "cond_B_on_time_qty_pct": 100.0,
+        "cond_B_full_on_time_pct": 100.0,
+        "day0_action": "pre=200@0"
+      },
+      "no_prebuy": {
+        "p": 0.15,
+        "qA": 100,
+        "qB": 200,
+        "p_any_B": 0.7684,
+        "exp_cost": 180864.14,
+        "cond_B_backlog_unit_days": 63.14,
+        "cond_B_on_time_qty_pct": 76.8,
+        "cond_B_full_on_time_pct": 50.0,
+        "day0_action": "wait"
+      },
+      "wait_only": {
+        "p": 0.15,
+        "qA": 100,
+        "qB": 200,
+        "p_any_B": 0.7684,
+        "exp_cost": 213226.3,
+        "cond_B_backlog_unit_days": 110.0,
+        "cond_B_on_time_qty_pct": 60.0,
+        "cond_B_full_on_time_pct": 50.0,
+        "day0_action": "wait"
+      }
+    },
+    "0.2": {
+      "full": {
+        "p": 0.2,
+        "qA": 100,
+        "qB": 200,
+        "p_any_B": 0.8658,
+        "exp_cost": 135239.92,
+        "cond_B_backlog_unit_days": 0.0,
+        "cond_B_on_time_qty_pct": 100.0,
+        "cond_B_full_on_time_pct": 100.0,
+        "day0_action": "pre=200@0"
+      },
+      "no_advance": {
+        "p": 0.2,
+        "qA": 100,
+        "qB": 200,
+        "p_any_B": 0.8658,
+        "exp_cost": 135239.92,
+        "cond_B_backlog_unit_days": 0.0,
+        "cond_B_on_time_qty_pct": 100.0,
+        "cond_B_full_on_time_pct": 100.0,
+        "day0_action": "pre=200@0"
+      },
+      "no_prebuy": {
+        "p": 0.2,
+        "qA": 100,
+        "qB": 200,
+        "p_any_B": 0.8658,
+        "exp_cost": 202622.37,
+        "cond_B_backlog_unit_days": 61.62,
+        "cond_B_on_time_qty_pct": 77.34,
+        "cond_B_full_on_time_pct": 50.0,
+        "day0_action": "wait"
+      },
+      "wait_only": {
+        "p": 0.2,
+        "qA": 100,
+        "qB": 200,
+        "p_any_B": 0.8658,
+        "exp_cost": 240254.58,
+        "cond_B_backlog_unit_days": 110.0,
+        "cond_B_on_time_qty_pct": 60.0,
+        "cond_B_full_on_time_pct": 50.0,
+        "day0_action": "wait"
+      }
+    }
+  },
+  "ratio_comparison_p05": {
+    "A100_B100": {
+      "p": 0.05,
+      "qA": 100,
+      "qB": 100,
+      "p_any_B": 0.3698,
+      "exp_cost": 36716.12,
+      "cond_B_backlog_unit_days": 10.5,
+      "cond_B_on_time_qty_pct": 92.27,
+      "cond_B_full_on_time_pct": 90.79,
+      "day0_action": "wait"
+    },
+    "A100_B200": {
+      "p": 0.05,
+      "qA": 100,
+      "qB": 200,
+      "p_any_B": 0.3698,
+      "exp_cost": 76801.85,
+      "cond_B_backlog_unit_days": 10.5,
+      "cond_B_on_time_qty_pct": 96.13,
+      "cond_B_full_on_time_pct": 90.79,
+      "day0_action": "pre=100@0"
+    },
+    "A200_B100_whole": {
+      "p": 0.05,
+      "qA": 200,
+      "qB": 100,
+      "p_any_B": 0.3698,
+      "exp_cost": 40085.73,
+      "cond_B_backlog_unit_days": 0.0,
+      "cond_B_on_time_qty_pct": 100.0,
+      "cond_B_full_on_time_pct": 100.0,
+      "day0_action": "pre=100@0"
+    },
+    "A200_B100_split100": {
+      "p": 0.05,
+      "qA": 200,
+      "qB": 100,
+      "p_any_B": 0.3698,
+      "exp_cost": 36792.23,
+      "cond_B_backlog_unit_days": 10.5,
+      "cond_B_on_time_qty_pct": 92.27,
+      "cond_B_full_on_time_pct": 90.79,
+      "day0_action": "wait"
+    }
+  },
+  "ml_regret": [
+    {
+      "true_p": 0.05,
+      "oracle_cost": 76801.85,
+      "over_est_p": 0.0935,
+      "over_regret": 3369.6,
+      "under_est_p": 0.025,
+      "under_regret": 11427.38,
+      "fixed_5_regret": 0.0
+    },
+    {
+      "true_p": 0.1,
+      "oracle_cost": 107150.52,
+      "over_est_p": 0.187,
+      "over_regret": 0.0,
+      "under_est_p": 0.05,
+      "under_regret": 6175.89,
+      "fixed_5_regret": 6175.89
+    },
+    {
+      "true_p": 0.15,
+      "oracle_cost": 124443.66,
+      "over_est_p": 0.2805,
+      "over_regret": 0.0,
+      "under_est_p": 0.075,
+      "under_regret": 0.0,
+      "fixed_5_regret": 11497.75
+    },
+    {
+      "true_p": 0.2,
+      "oracle_cost": 135239.92,
+      "over_est_p": 0.374,
+      "over_regret": 0.0,
+      "under_est_p": 0.1,
+      "under_regret": 0.0,
+      "fixed_5_regret": 14231.81
+    }
+  ]
+}
