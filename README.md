@@ -2,9 +2,9 @@
 
 **A に約束した100個を確保したまま、Bの200個をいつ、何個ずつ出荷できるか。** 既存の仕入れを早める方法と、追加で買っておく方法を比較する研究用シミュレーターです。
 
-[中文研究说明](研究说明.md) · [数値結果](results/experiment_summary.json) · [予測結果](results/dataco_channel_delay_stats.json)
+[日本語で試す](https://stubb0rn1.github.io/rush-order-100-200/) · [中文演示](https://stubb0rn1.github.io/rush-order-100-200/?lang=zh) · [中文研究说明](研究说明.md) · [数値結果](results/experiment_summary.json) · [予測結果](results/dataco_channel_delay_stats.json)
 
-![日英数字と日本語で表示したシミュレーターの画面](preview.png)
+![日本語版のシミュレーターの画面](preview.png)
 
 リポジトリをダウンロードし、展開したフォルダの **index.html** を開いてください。右上のボタンで日本語と中国語を切り替えられます。結果は計算済みで、ブラウザからデータを送信しません。
 
