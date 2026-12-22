@@ -12,4 +12,7 @@ if __name__ == "__main__":
     profile=("fixed",np.eye(4),np.ones(4)/4,np.array([0,1]))
     a,b=[replay(profile,np.array([d,d]),.05) for d in (0,3)]
     assert a["schedule"]==b["schedule"] and a["cost"]!=b["cost"]
+    for A,B,M in [(100,100,100),(200,100,200),(200,100,100)]:
+        ref=solve_policy(qA=A,qB=B,split_advance_qty=M,delay_mix=tuple(mix[0]))
+        assert abs(plan(mix,w,.05,(A,B,M))[0]-ref["exp_cost"])<.01
     print("Linked checks passed")
